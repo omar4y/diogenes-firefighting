@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://5gpfn3tkmlvq"]
 
+[ext_resource type="Script" uid="uid://dl78sdi6fxt7l" path="res://player.gd" id="1_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://brqkxa1y0cc33" path="res://icon.svg" id="1_ig7tw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qpu3q"]
@@ -13,6 +14,11 @@ position = Vector2(309, 285)
 
 [node name="Player" type="RigidBody2D" parent="." unique_id=462968855]
 position = Vector2(209, -86)
+can_sleep = false
+lock_rotation = true
+linear_damp = 1.5
+angular_damp = 1.0
+script = ExtResource("1_0xm2m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=912905733]
 shape = SubResource("CircleShape2D_qpu3q")
@@ -21,6 +27,9 @@ shape = SubResource("CircleShape2D_qpu3q")
 position = Vector2(0, 2.842171e-14)
 scale = Vector2(0.34375, 0.3203125)
 texture = ExtResource("1_ig7tw")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=640988004]
+position_smoothing_enabled = true
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1245404523]
 position = Vector2(210, 68)
