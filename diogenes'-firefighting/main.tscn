@@ -2,15 +2,23 @@
 
 [ext_resource type="Script" uid="uid://dl78sdi6fxt7l" path="res://player.gd" id="1_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://brqkxa1y0cc33" path="res://icon.svg" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bh4yxafr21kji" path="res://aim_indicator.gd" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://c5670m38nkyud" path="res://extinguisher.png" id="4_1bvp3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qpu3q"]
 radius = 25.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p0sa0"]
+size = Vector2(27, 12)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qcuut"]
 size = Vector2(600, 40)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w6hj0"]
+size = Vector2(153, 113)
+
 [node name="Main" type="Node2D" unique_id=925705141]
-position = Vector2(309, 285)
+position = Vector2(307, 303)
 
 [node name="Player" type="RigidBody2D" parent="." unique_id=462968855]
 position = Vector2(209, -86)
@@ -31,6 +39,35 @@ texture = ExtResource("1_ig7tw")
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=640988004]
 position_smoothing_enabled = true
 
+[node name="AimIndicator" type="Node2D" parent="Player" unique_id=2139991927]
+z_index = 4
+script = ExtResource("3_h2yge")
+
+[node name="ExtinguisherPivot" type="Node2D" parent="Player" unique_id=261253990]
+
+[node name="Extinguisher" type="Sprite2D" parent="Player/ExtinguisherPivot" unique_id=1268926864]
+position = Vector2(35, 0)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_1bvp3")
+
+[node name="Spray" type="CPUParticles2D" parent="Player/ExtinguisherPivot" unique_id=2123766867]
+position = Vector2(53, 0)
+emitting = false
+amount = 100
+lifetime = 0.47000000000000003
+direction = Vector2(5, 0)
+spread = 15.0
+gravity = Vector2(0, 40)
+initial_velocity_min = 250.0
+initial_velocity_max = 450.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color = Color(0.83033526, 0.83033514, 0.83033514, 1)
+
+[node name="ExtinguisherCollision" type="CollisionShape2D" parent="Player" unique_id=1199157578]
+position = Vector2(40.5, 0)
+shape = SubResource("RectangleShape2D_p0sa0")
+
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1245404523]
 position = Vector2(210, 68)
 
@@ -40,3 +77,23 @@ shape = SubResource("RectangleShape2D_qcuut")
 [node name="Polygon2D" type="Polygon2D" parent="Ground" unique_id=1315256283]
 color = Color(0.20994323, 0.36957523, 0.15305802, 1)
 polygon = PackedVector2Array(-300, -20, 300, -19, 300, 20, -300, 20)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=558632902]
+position = Vector2(565, -236)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1746991721]
+position = Vector2(0.5, -11.5)
+shape = SubResource("RectangleShape2D_w6hj0")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1528270671]
+texture = ExtResource("1_ig7tw")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=397528597]
+
+[node name="FuelBar" type="ProgressBar" parent="CanvasLayer" unique_id=643050764]
+offset_left = 402.0
+offset_top = 306.0
+offset_right = 652.0
+offset_bottom = 326.0
+value = 100.0
+show_percentage = false
