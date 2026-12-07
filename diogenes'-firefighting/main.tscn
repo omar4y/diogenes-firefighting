@@ -1,3 +1,33 @@
 [gd_scene format=3 uid="uid://5gpfn3tkmlvq"]
 
+[ext_resource type="Texture2D" uid="uid://brqkxa1y0cc33" path="res://icon.svg" id="1_ig7tw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qpu3q"]
+radius = 25.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qcuut"]
+size = Vector2(600, 40)
+
 [node name="Main" type="Node2D" unique_id=925705141]
+position = Vector2(309, 285)
+
+[node name="Player" type="RigidBody2D" parent="." unique_id=462968855]
+position = Vector2(209, -86)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=912905733]
+shape = SubResource("CircleShape2D_qpu3q")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=295292272]
+position = Vector2(0, 2.842171e-14)
+scale = Vector2(0.34375, 0.3203125)
+texture = ExtResource("1_ig7tw")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1245404523]
+position = Vector2(210, 68)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=303911089]
+shape = SubResource("RectangleShape2D_qcuut")
+
+[node name="Polygon2D" type="Polygon2D" parent="Ground" unique_id=1315256283]
+color = Color(0.20994323, 0.36957523, 0.15305802, 1)
+polygon = PackedVector2Array(-300, -20, 300, -19, 300, 20, -300, 20)
