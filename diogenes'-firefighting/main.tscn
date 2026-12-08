@@ -2,15 +2,18 @@
 
 [ext_resource type="Script" uid="uid://dl78sdi6fxt7l" path="res://player.gd" id="1_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://brqkxa1y0cc33" path="res://icon.svg" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://ccatc36xfksn6" path="res://diogenes.png" id="2_lquwl"]
 [ext_resource type="Script" uid="uid://bh4yxafr21kji" path="res://aim_indicator.gd" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://c5670m38nkyud" path="res://extinguisher.png" id="4_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://b25s41mg0sqim" path="res://lowdmg.wav" id="5_kek77"]
+[ext_resource type="AudioStream" uid="uid://73csm6ldcqtk" path="res://highdmg.wav" id="6_4c57u"]
+[ext_resource type="Texture2D" uid="uid://bc2u38acu4h8k" path="res://deathscreen.png" id="6_7mycd"]
+[ext_resource type="AudioStream" uid="uid://b1bn0fnqegt65" path="res://death.wav" id="7_efxa6"]
+[ext_resource type="Texture2D" uid="uid://b7u1ahphtekbu" path="res://background.png" id="10_4c57u"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lquwl"]
 friction = 0.25
 bounce = 0.45
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_qpu3q"]
-radius = 25.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p0sa0"]
 size = Vector2(27, 12)
@@ -33,16 +36,16 @@ linear_damp = 0.6
 angular_damp = 1.0
 script = ExtResource("1_0xm2m")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=912905733]
-shape = SubResource("CircleShape2D_qpu3q")
-
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=295292272]
+z_index = 1
 position = Vector2(0, 2.842171e-14)
 scale = Vector2(0.34375, 0.3203125)
-texture = ExtResource("1_ig7tw")
+texture = ExtResource("2_lquwl")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=640988004]
+zoom = Vector2(1.2, 1.2)
 position_smoothing_enabled = true
+position_smoothing_speed = 10.0
 
 [node name="AimIndicator" type="Node2D" parent="Player" unique_id=2139991927]
 z_index = 4
@@ -51,6 +54,7 @@ script = ExtResource("3_h2yge")
 [node name="ExtinguisherPivot" type="Node2D" parent="Player" unique_id=261253990]
 
 [node name="Extinguisher" type="Sprite2D" parent="Player/ExtinguisherPivot" unique_id=1268926864]
+z_index = 2
 position = Vector2(35, 0)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("4_1bvp3")
@@ -58,8 +62,8 @@ texture = ExtResource("4_1bvp3")
 [node name="Spray" type="CPUParticles2D" parent="Player/ExtinguisherPivot" unique_id=2123766867]
 position = Vector2(53, 0)
 emitting = false
-amount = 100
-lifetime = 0.47
+amount = 400
+lifetime = 3.7199999999999998
 direction = Vector2(5, 0)
 spread = 15.0
 gravity = Vector2(0, 40)
@@ -73,32 +77,107 @@ color = Color(0.83033526, 0.83033514, 0.83033514, 1)
 position = Vector2(40.5, 0)
 shape = SubResource("RectangleShape2D_p0sa0")
 
-[node name="Ground" type="StaticBody2D" parent="." unique_id=1245404523]
-position = Vector2(210, 68)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Player" unique_id=2086819067]
+position = Vector2(0, 2.842171e-14)
+scale = Vector2(0.34375, 0.3203125)
+polygon = PackedVector2Array(32.100006, -128, -29, -128, -39, -114.7, -39, -114, -43.800003, -114, -50, -107.8, -50, -102.2, -33, -85.2, -33, -69.3, -28.099998, -63.4, -31.5, -62, -32.699997, -62, -54.9, -65, -67.4, -65, -75.4, -62, -78, -62, -83, -55, -85.2, -55, -84, -41.800003, -84, -38.5, -72.2, -18, -71.3, -18, -68, -10.699997, -68, -2.199997, -65.8, 0, -120.3, 0, -125.3, 12, -127.6, 12, -124, 26, -124, 36.300003, -113, 67.399994, -113, 70.5, -91, 110.600006, -91, 112.7, -79, 126.7, -79, 128, 63.699997, 128, 94.899994, 94, 96.100006, 94, 108.100006, 75, 109.3, 75, 118.399994, 53, 119.7, 53, 123.7, 32, 124.600006, 32, 125.3, 28.800003, 118, 25.699997, 118, 24, 74.899994, 24, 69, 17.199997, 69, 15.600006, 58.300003, 12, 53.300003, 12, 54, 6.100006, 54, 4.100006, 58.699997, 1, 61.600006, 1, 60, -5, 60, -6.4000015, 68, -17.300003, 68, -18.5, 70.100006, -19, 73, -19, 76, -23, 77.3, -23, 87, -45.6, 87, -54.800003, 81, -60.800003, 81, -62.6, 76, -63.699997, 76, -65.3, 51, -61.699997, 31.699997, -63, 33.100006, -65, 35.199997, -65, 34, -77.2, 37, -86.7, 37, -89.1, 48.899994, -100, 51, -100, 51, -108.8, 44.800003, -115, 39.199997, -115, 35, -123.5, 35, -126.1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=303911089]
+[node name="DamageLow" type="AudioStreamPlayer2D" parent="Player" unique_id=69300943]
+stream = ExtResource("5_kek77")
+pitch_scale = 0.66
+
+[node name="DamageMedium" type="AudioStreamPlayer2D" parent="Player" unique_id=1734923178]
+stream = ExtResource("6_4c57u")
+pitch_scale = 0.66
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="Player" unique_id=2007177892]
+stream = ExtResource("7_efxa6")
+volume_db = 24.0
+pitch_scale = 0.67
+
+[node name="Level" type="Node2D" parent="." unique_id=548705619]
+
+[node name="Terrain" type="Node2D" parent="Level" unique_id=792796792]
+
+[node name="Ground" type="StaticBody2D" parent="Level/Terrain" unique_id=1245404523]
+position = Vector2(210, 68)
+scale = Vector2(4.063009, -4.1808023)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Terrain/Ground" unique_id=303911089]
 shape = SubResource("RectangleShape2D_qcuut")
 
-[node name="Polygon2D" type="Polygon2D" parent="Ground" unique_id=1315256283]
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/Ground" unique_id=1315256283]
 color = Color(0.20994323, 0.36957523, 0.15305802, 1)
 polygon = PackedVector2Array(-300, -20, 300, -19, 300, 20, -300, 20)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=558632902]
+[node name="Structures" type="Node2D" parent="Level" unique_id=792928038]
+
+[node name="Decorations" type="Node2D" parent="Level" unique_id=341053531]
+
+[node name="EndArea" type="Area2D" parent="Level" unique_id=558632902]
 position = Vector2(565, -236)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1746991721]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/EndArea" unique_id=1746991721]
 position = Vector2(0.5, -11.5)
 shape = SubResource("RectangleShape2D_w6hj0")
 
-[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1528270671]
+[node name="Sprite2D" type="Sprite2D" parent="Level/EndArea" unique_id=1528270671]
 texture = ExtResource("1_ig7tw")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=397528597]
 
 [node name="FuelBar" type="ProgressBar" parent="CanvasLayer" unique_id=643050764]
-offset_left = 402.0
-offset_top = 306.0
-offset_right = 652.0
-offset_bottom = 326.0
+offset_left = 446.0
+offset_top = 595.0
+offset_right = 696.0
+offset_bottom = 615.0
 value = 100.0
 show_percentage = false
+
+[node name="DeathScreen" type="Control" parent="CanvasLayer" unique_id=1490346526]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/DeathScreen" unique_id=1194861969]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_7mycd")
+expand_mode = 2
+stretch_mode = 6
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/DeathScreen" unique_id=544740330]
+layout_mode = 0
+offset_left = 733.0
+offset_top = 412.0
+offset_right = 829.0
+offset_bottom = 466.0
+scale = Vector2(2.2400012, 3.7200012)
+text = "start from
+the bottom"
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer" unique_id=1484751916]
+offset_left = 395.0
+offset_top = 592.0
+offset_right = 399.0
+offset_bottom = 619.0
+value = 100.0
+
+[node name="Background" type="Parallax2D" parent="." unique_id=572557956]
+z_index = -10
+scale = Vector2(2.8591843, 2.7095184)
+scroll_scale = Vector2(0.2, 0.1)
+scroll_offset = Vector2(1734.9999, -1462)
+
+[node name="Mountains" type="Sprite2D" parent="Background" unique_id=1787639623]
+texture = ExtResource("10_4c57u")
+
+[connection signal="pressed" from="CanvasLayer/DeathScreen/RestartButton" to="Player" method="_on_restart_button_pressed"]
