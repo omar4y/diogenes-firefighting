@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://5gpfn3tkmlvq"]
 
 [ext_resource type="Script" uid="uid://dl78sdi6fxt7l" path="res://player.gd" id="1_0xm2m"]
-[ext_resource type="Texture2D" uid="uid://brqkxa1y0cc33" path="res://icon.svg" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://ccatc36xfksn6" path="res://diogenes.png" id="2_lquwl"]
 [ext_resource type="Script" uid="uid://bh4yxafr21kji" path="res://aim_indicator.gd" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://c5670m38nkyud" path="res://extinguisher.png" id="4_1bvp3"]
@@ -9,7 +8,14 @@
 [ext_resource type="AudioStream" uid="uid://73csm6ldcqtk" path="res://highdmg.wav" id="6_4c57u"]
 [ext_resource type="Texture2D" uid="uid://bc2u38acu4h8k" path="res://deathscreen.png" id="6_7mycd"]
 [ext_resource type="AudioStream" uid="uid://b1bn0fnqegt65" path="res://death.wav" id="7_efxa6"]
+[ext_resource type="AudioStream" uid="uid://chun0msht07qs" path="res://20261207_233154383.wav" id="8_2cqfq"]
+[ext_resource type="Script" uid="uid://cfwf2aj4fve8o" path="res://end_area.gd" id="8_dg77c"]
+[ext_resource type="Texture2D" uid="uid://oyju6f0w4arl" path="res://spaceheater.png" id="8_efxa6"]
+[ext_resource type="Texture2D" uid="uid://dileymjxihffn" path="res://horse.png" id="8_w48qg"]
+[ext_resource type="Texture2D" uid="uid://ccnyr0sb7mrlc" path="res://chair.png" id="9_vivmo"]
 [ext_resource type="Texture2D" uid="uid://b7u1ahphtekbu" path="res://background.png" id="10_4c57u"]
+[ext_resource type="Texture2D" uid="uid://bgpjik8kf25r7" path="res://winscreen.png" id="10_dg77c"]
+[ext_resource type="Texture2D" uid="uid://6d6c4ebo1458" path="res://tree.png" id="10_vivmo"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lquwl"]
 friction = 0.25
@@ -28,7 +34,7 @@ size = Vector2(153, 113)
 position = Vector2(307, 303)
 
 [node name="Player" type="RigidBody2D" parent="." unique_id=462968855]
-position = Vector2(209, -86)
+position = Vector2(5699, -4399)
 physics_material_override = SubResource("PhysicsMaterial_lquwl")
 can_sleep = false
 lock_rotation = true
@@ -63,7 +69,7 @@ texture = ExtResource("4_1bvp3")
 position = Vector2(53, 0)
 emitting = false
 amount = 400
-lifetime = 3.7199999999999998
+lifetime = 3.72
 direction = Vector2(5, 0)
 spread = 15.0
 gravity = Vector2(0, 40)
@@ -95,13 +101,17 @@ stream = ExtResource("7_efxa6")
 volume_db = 24.0
 pitch_scale = 0.67
 
+[node name="WinSound" type="AudioStreamPlayer2D" parent="Player" unique_id=117435416]
+stream = ExtResource("8_2cqfq")
+pitch_scale = 0.66
+
 [node name="Level" type="Node2D" parent="." unique_id=548705619]
 
 [node name="Terrain" type="Node2D" parent="Level" unique_id=792796792]
 
 [node name="Ground" type="StaticBody2D" parent="Level/Terrain" unique_id=1245404523]
-position = Vector2(210, 68)
-scale = Vector2(4.063009, -4.1808023)
+position = Vector2(2976.9998, 68)
+scale = Vector2(34.080505, -1.6355379)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level/Terrain/Ground" unique_id=303911089]
 shape = SubResource("RectangleShape2D_qcuut")
@@ -110,19 +120,269 @@ shape = SubResource("RectangleShape2D_qcuut")
 color = Color(0.20994323, 0.36957523, 0.15305802, 1)
 polygon = PackedVector2Array(-300, -20, 300, -19, 300, 20, -300, 20)
 
-[node name="Structures" type="Node2D" parent="Level" unique_id=792928038]
+[node name="FirstObstacle" type="StaticBody2D" parent="Level/Terrain" unique_id=850967387]
+position = Vector2(709, 15)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/FirstObstacle" unique_id=1441031007]
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(43, -41, -38, 5, -133, 21, 259, 25, 265, -158, 6, -252)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/FirstObstacle" unique_id=866156760]
+visible = false
+polygon = PackedVector2Array(43, -41, -38, 5, -133, 21, 259, 25, 265, -158, 6, -252)
+
+[node name="NotNamingOtherObstacles" type="StaticBody2D" parent="Level/Terrain" unique_id=838036248]
+position = Vector2(1188, -107)
+rotation = 0.05177877
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/NotNamingOtherObstacles" unique_id=1181583777]
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(43, -42, -142, -19, -120, 150, 350, 124, 312.4436, -265.92184, 211.22998, 84.75455)
+uv = PackedVector2Array(43, -42, -142, -19, -120, 150, 350, 124, 312.4436, -265.92184, 211.22998, 84.75455)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/NotNamingOtherObstacles" unique_id=2045591786]
+polygon = PackedVector2Array(43, -42, -142, -19, -120, 150, 350, 124, 312.4436, -265.92184, 211.22998, 84.75455)
+
+[node name="obstacle" type="StaticBody2D" parent="Level/Terrain" unique_id=2135535603]
+position = Vector2(1725, -119)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/obstacle" unique_id=868082955]
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(-214, -235, -218, -346, -165, -121, -71, 155, -196, 155)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/obstacle" unique_id=2075215081]
+polygon = PackedVector2Array(-214, -235, -218, -346, -165, -121, -71, 155, -196, 155)
+
+[node name="obstacle2" type="StaticBody2D" parent="Level/Terrain" unique_id=2008617719]
+position = Vector2(1885, -122)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/obstacle2" unique_id=1350253042]
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(324, -323, 205, 163, 711, 160, 681, -811, 178, -518, 570, -432, 525, -329)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/obstacle2" unique_id=846030059]
+polygon = PackedVector2Array(324, -323, 205, 163, 711, 160, 681, -811, 178, -518, 570, -432, 525, -329)
+
+[node name="obstacle3" type="StaticBody2D" parent="Level/Terrain" unique_id=1567001614]
+position = Vector2(2754, -170)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/obstacle3" unique_id=406321503]
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(-193, -765, -119, -765, -5, -1059, -135, -1326, -552, -1370, -370, -1577, 139, -1338, 230, -861, -178, -271)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/obstacle3" unique_id=1616341500]
+polygon = PackedVector2Array(-193, -765, -119, -765, -5, -1059, -135, -1326, -552, -1370, -370, -1577, 139, -1338, 230, -861, -178, -271)
+
+[node name="obstacle4" type="StaticBody2D" parent="Level/Terrain" unique_id=1379263610]
+position = Vector2(2754, -170)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/obstacle4" unique_id=1240348902]
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(-209, -907, -154, -1059, -254, -1234, -879, -1242, -429, -907)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/obstacle4" unique_id=1804040980]
+polygon = PackedVector2Array(-209, -907, -154, -1059, -254, -1234, -879, -1242, -429, -907)
+
+[node name="obstacle5" type="StaticBody2D" parent="Level/Terrain" unique_id=1500111192]
+position = Vector2(1678, -1577)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/obstacle5" unique_id=68259673]
+position = Vector2(0, 3)
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(18, 63, 67, -307, 612, -479, 709, -162, 1205, 83, 1301, 543, 1934, 1633, 1205, -875, 258, -862, -243, -293)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/obstacle5" unique_id=1549049670]
+polygon = PackedVector2Array(18, 63, 67, -307, 612, -479, 709, -162, 1205, 83, 1301, 543, 1934, 1633, 1205, -875, 258, -862, -243, -293)
+
+[node name="obstacle6" type="StaticBody2D" parent="Level/Terrain" unique_id=1359749931]
+position = Vector2(1492, -1391)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/obstacle6" unique_id=1604867135]
+position = Vector2(0, 3)
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(5, -3, -267, -7, -38, 201, -526, 218, -533, -290, 65, -314, -121, -560, -601, -541, -884, 246, -256, 368, 7, 252)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/obstacle6" unique_id=1741547349]
+polygon = PackedVector2Array(5, -3, -267, -7, -38, 201, -526, 218, -533, -290, 65, -314, -121, -560, -601, -541, -884, 246, -256, 368, 7, 252)
+
+[node name="obstacle7" type="StaticBody2D" parent="Level/Terrain" unique_id=523195037]
+position = Vector2(671, -1433)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/obstacle7" unique_id=195537349]
+position = Vector2(0, 3)
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(3, 106, -121, -2, 44, -2)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/obstacle7" unique_id=1645773074]
+polygon = PackedVector2Array(3, 106, -121, -2, 44, -2)
+
+[node name="obstacle8" type="StaticBody2D" parent="Level/Terrain" unique_id=1281213846]
+position = Vector2(857, -1920)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/obstacle8" unique_id=1235799435]
+position = Vector2(0, 3)
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(3, 106, -121, -2, 44, -2)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/obstacle8" unique_id=1775861026]
+polygon = PackedVector2Array(3, 106, -121, -2, 44, -2)
+
+[node name="obstacle9" type="StaticBody2D" parent="Level/Terrain" unique_id=95637660]
+position = Vector2(2511, -2513)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/obstacle9" unique_id=463969902]
+position = Vector2(0, 3)
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(-59, 74, -787, -362, -811, -600, -877, -602, -679, -661, -403, -654, -108, -173, 186, -138, 163, -587, -68, -1054, -535, -1069, -581, -921, -623, -1000, -604, -1209, -547, -1289, -403, -1327, -103, -1293, 182, -1137, 543, -628, 372, 63)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/obstacle9" unique_id=279833271]
+polygon = PackedVector2Array(-59, 74, -787, -362, -811, -600, -877, -602, -679, -661, -403, -654, -108, -173, 186, -138, 163, -587, -68, -1054, -535, -1069, -581, -921, -623, -1000, -604, -1209, -547, -1289, -403, -1327, -103, -1293, 182, -1137, 543, -628, 372, 63)
+
+[node name="obstacle10" type="StaticBody2D" parent="Level/Terrain" unique_id=1529475486]
+position = Vector2(3529, -2198)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/obstacle10" unique_id=1105258809]
+position = Vector2(0, 3)
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(242, 119, 458, 482, 775, 477, 1115, 234, 1574, 239, 1085, 2254, 2794, 2227, 2753, -1777, 1606, -1762, 1429, -1762, 1525, -1940, 1066, -1940, 1473, -2132, 2776, -2153, 3426, -1817, 4022, 2279, 642, 2561)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/obstacle10" unique_id=1552631833]
+polygon = PackedVector2Array(242, 119, 458, 482, 775, 477, 1115, 234, 1574, 239, 1085, 2254, 2794, 2227, 2753, -1777, 1606, -1762, 1429, -1762, 1525, -1940, 1066, -1940, 1473, -2132, 2776, -2153, 3426, -1817, 4022, 2279, 642, 2561)
+
+[node name="obstacle11" type="StaticBody2D" parent="Level/Terrain" unique_id=1413133257]
+position = Vector2(4202, -3846)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/obstacle11" unique_id=1866204068]
+position = Vector2(0, 3)
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(200, -23, -111, -26, -117, 150, 335, 122)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/obstacle11" unique_id=1235916816]
+polygon = PackedVector2Array(200, -23, -111, -26, -117, 150, 335, 122)
+
+[node name="obstacle13" type="StaticBody2D" parent="Level/Terrain" unique_id=1284366642]
+position = Vector2(6159, -4481)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/obstacle13" unique_id=486702494]
+position = Vector2(0, 3)
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(200, -23, -111, -26, -117, 150, 335, 122)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/obstacle13" unique_id=23617747]
+polygon = PackedVector2Array(200, -23, -111, -26, -117, 150, 335, 122)
+
+[node name="obstacle12" type="StaticBody2D" parent="Level/Terrain" unique_id=1799512922]
+position = Vector2(-827, -44)
+
+[node name="Polygon2D" type="Polygon2D" parent="Level/Terrain/obstacle12" unique_id=725213343]
+position = Vector2(0, 3)
+color = Color(0.3785212, 0.27810153, 0.22424024, 1)
+polygon = PackedVector2Array(291, 79, -452, -5583, -4719, 984)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Terrain/obstacle12" unique_id=235566628]
+polygon = PackedVector2Array(291, 79, -452, -5583, -4719, 984)
 
 [node name="Decorations" type="Node2D" parent="Level" unique_id=341053531]
 
+[node name="HowHungry" type="Sprite2D" parent="Level/Decorations" unique_id=472807075]
+position = Vector2(1088, -1237.0001)
+scale = Vector2(0.942356, 0.5492133)
+texture = ExtResource("8_w48qg")
+
+[node name="Label" type="Label" parent="Level/Decorations/HowHungry" unique_id=1415624429]
+offset_left = -48.813824
+offset_top = -92.85987
+offset_right = 25.186176
+offset_bottom = -69.85987
+text = "go under."
+
+[node name="Chair" type="RigidBody2D" parent="Level/Decorations" unique_id=101123917]
+position = Vector2(582, -1481)
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Decorations/Chair" unique_id=418568458]
+scale = Vector2(0.4198599, 0.37220043)
+texture = ExtResource("9_vivmo")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Decorations/Chair" unique_id=1960456516]
+polygon = PackedVector2Array(-24, 11, -24, 41, -33, 42, -33, 5, 12, 2, 15, -46, 30, -48, 30, -41, 24, -39, 21, 0, 23, 38, 15, 41, 13, 10)
+
+[node name="Tree" type="Sprite2D" parent="Level/Decorations" unique_id=414339094]
+scale = Vector2(0.26171815, 0.30117258)
+texture = ExtResource("10_vivmo")
+
+[node name="Tree2" type="Sprite2D" parent="Level/Decorations" unique_id=1782921840]
+position = Vector2(847, -219)
+scale = Vector2(0.26171815, 0.30117258)
+texture = ExtResource("10_vivmo")
+
+[node name="Tree3" type="Sprite2D" parent="Level/Decorations" unique_id=742502106]
+position = Vector2(1147, -161)
+scale = Vector2(0.26171815, 0.30117258)
+texture = ExtResource("10_vivmo")
+
+[node name="Tree4" type="Sprite2D" parent="Level/Decorations" unique_id=1677851054]
+position = Vector2(1896, 5)
+scale = Vector2(0.26171815, 0.30117258)
+texture = ExtResource("10_vivmo")
+
+[node name="Tree5" type="Sprite2D" parent="Level/Decorations" unique_id=598637166]
+position = Vector2(2350, -482)
+scale = Vector2(0.26171815, 0.30117258)
+texture = ExtResource("10_vivmo")
+
+[node name="Tree6" type="Sprite2D" parent="Level/Decorations" unique_id=724365859]
+position = Vector2(2460, -888)
+scale = Vector2(0.26171815, 0.30117258)
+texture = ExtResource("10_vivmo")
+
+[node name="Tree7" type="Sprite2D" parent="Level/Decorations" unique_id=1495731390]
+position = Vector2(790, -1947)
+scale = Vector2(0.26171815, 0.30117258)
+texture = ExtResource("10_vivmo")
+
+[node name="Tree8" type="Sprite2D" parent="Level/Decorations" unique_id=1000574598]
+position = Vector2(1311, -1968)
+scale = Vector2(0.26171815, 0.30117258)
+texture = ExtResource("10_vivmo")
+
+[node name="Tree9" type="Sprite2D" parent="Level/Decorations" unique_id=1915889551]
+position = Vector2(1885, -3202)
+scale = Vector2(0.26171815, 0.30117258)
+texture = ExtResource("10_vivmo")
+
+[node name="Tree10" type="Sprite2D" parent="Level/Decorations" unique_id=302648583]
+position = Vector2(2403, -3831)
+scale = Vector2(0.26171815, 0.30117258)
+texture = ExtResource("10_vivmo")
+
+[node name="Label" type="Label" parent="Level/Decorations/Tree10" unique_id=929844719]
+offset_left = 11.462713
+offset_top = -132.81421
+offset_right = 51.462715
+offset_bottom = -109.81421
+text = "the tree says to go down.
+trust your instincts."
+
+[node name="EvilTree" type="StaticBody2D" parent="Level/Decorations" unique_id=24187936]
+position = Vector2(2570, -1120)
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/Decorations/EvilTree" unique_id=2121888131]
+position = Vector2(10, 15)
+rotation = 2.0688195
+scale = Vector2(0.20284206, 0.33479288)
+texture = ExtResource("10_vivmo")
+
 [node name="EndArea" type="Area2D" parent="Level" unique_id=558632902]
-position = Vector2(565, -236)
+position = Vector2(5987, -4387)
+script = ExtResource("8_dg77c")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level/EndArea" unique_id=1746991721]
 position = Vector2(0.5, -11.5)
 shape = SubResource("RectangleShape2D_w6hj0")
 
 [node name="Sprite2D" type="Sprite2D" parent="Level/EndArea" unique_id=1528270671]
-texture = ExtResource("1_ig7tw")
+position = Vector2(0, -17)
+texture = ExtResource("8_efxa6")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=397528597]
 
@@ -164,6 +424,36 @@ scale = Vector2(2.2400012, 3.7200012)
 text = "start from
 the bottom"
 
+[node name="WinScreen" type="Control" parent="CanvasLayer" unique_id=228510730]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/WinScreen" unique_id=514524617]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_dg77c")
+expand_mode = 2
+stretch_mode = 6
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/WinScreen" unique_id=962818454]
+layout_mode = 0
+offset_left = 733.0
+offset_top = 412.0
+offset_right = 829.0
+offset_bottom = 466.0
+scale = Vector2(0.96373415, 2.439858)
+text = "congratulations. you unplugged the space heater.
+click to start from the bottom"
+
 [node name="HealthBar" type="ProgressBar" parent="CanvasLayer" unique_id=1484751916]
 offset_left = 395.0
 offset_top = 592.0
@@ -171,13 +461,21 @@ offset_right = 399.0
 offset_bottom = 619.0
 value = 100.0
 
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=490243356]
+offset_left = 718.0
+offset_top = 593.0
+offset_right = 758.0
+offset_bottom = 616.0
+text = "r to restart"
+
 [node name="Background" type="Parallax2D" parent="." unique_id=572557956]
 z_index = -10
 scale = Vector2(2.8591843, 2.7095184)
 scroll_scale = Vector2(0.2, 0.1)
-scroll_offset = Vector2(1734.9999, -1462)
+scroll_offset = Vector2(1209, -914)
 
 [node name="Mountains" type="Sprite2D" parent="Background" unique_id=1787639623]
 texture = ExtResource("10_4c57u")
 
 [connection signal="pressed" from="CanvasLayer/DeathScreen/RestartButton" to="Player" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/WinScreen/RestartButton" to="Player" method="_on_restart_button_pressed"]

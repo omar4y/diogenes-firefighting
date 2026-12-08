@@ -19,7 +19,9 @@ var lethal_speed = 1200.0
 var collision_cooldown = 0.0
 var collision_cooldown_time = 0.2
 var is_dead = false
+var has_won = false
 
+@onready var win_screen = $"../CanvasLayer/WinScreen"
 @onready var fuel_bar = $"../CanvasLayer/FuelBar"
 @onready var extinguisher_pivot = $ExtinguisherPivot
 @onready var extinguisher_collision = $ExtinguisherCollision
@@ -29,9 +31,10 @@ var is_dead = false
 @onready var damage_low = $DamageLow
 @onready var damage_medium = $DamageMedium
 @onready var death_sound = $DeathSound
+@onready var win_sound = $WinSound
 
 func _physics_process(delta):
-	if is_dead:
+	if is_dead or has_won:
 		fuel_bar.value = fuel
 		return
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -128,3 +131,14 @@ func _input(event):
 	if event is InputEventKey:
 		if event.pressed and not event.echo and event.keycode == KEY_R:
 			get_tree().reload_current_scene()
+
+func win():
+	if has_won or is_dead:
+		return
+
+	has_won = true
+	win_screen.visible = true
+	spray.emitting = false
+	linear_velocity = Vector2.ZERO
+	freeze = true
+	win_sound.play()
