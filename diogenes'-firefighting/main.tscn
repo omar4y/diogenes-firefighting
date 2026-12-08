@@ -5,6 +5,10 @@
 [ext_resource type="Script" uid="uid://bh4yxafr21kji" path="res://aim_indicator.gd" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://c5670m38nkyud" path="res://extinguisher.png" id="4_1bvp3"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lquwl"]
+friction = 0.25
+bounce = 0.45
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_qpu3q"]
 radius = 25.0
 
@@ -22,9 +26,10 @@ position = Vector2(307, 303)
 
 [node name="Player" type="RigidBody2D" parent="." unique_id=462968855]
 position = Vector2(209, -86)
+physics_material_override = SubResource("PhysicsMaterial_lquwl")
 can_sleep = false
 lock_rotation = true
-linear_damp = 1.5
+linear_damp = 0.6
 angular_damp = 1.0
 script = ExtResource("1_0xm2m")
 
@@ -54,7 +59,7 @@ texture = ExtResource("4_1bvp3")
 position = Vector2(53, 0)
 emitting = false
 amount = 100
-lifetime = 0.47000000000000003
+lifetime = 0.47
 direction = Vector2(5, 0)
 spread = 15.0
 gravity = Vector2(0, 40)

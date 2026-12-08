@@ -9,7 +9,7 @@ var fuel_drain = 25.0
 var refill_rate = 35.0
 var refill_delay = 2.0
 var refill_timer = 0.0
-var max_speed = 450.0
+var max_speed = 650.0
 
 @onready var fuel_bar = $"../CanvasLayer/FuelBar"
 @onready var extinguisher_pivot = $ExtinguisherPivot
@@ -23,6 +23,10 @@ func _physics_process(delta):
 			fuel = maxf(0.0, fuel - fuel_drain * delta)
 			var direction = get_global_mouse_position() - global_position
 			direction = direction.limit_length(aim_radius) / aim_radius
+			var power = direction.length()
+			spray.spread = lerpf(50.0, 6.0, power)
+			spray.initial_velocity_min = lerpf(80.0, 350.0, power)
+			spray.initial_velocity_max = lerpf(120.0, 500.0, power)
 			apply_central_force(direction * -strength)
 	else:
 		refill_timer += delta
