@@ -32,6 +32,7 @@ var has_won = false
 @onready var damage_medium = $DamageMedium
 @onready var death_sound = $DeathSound
 @onready var win_sound = $WinSound
+@onready var spray_sound = $SpraySound
 
 func _physics_process(delta):
 	if is_dead or has_won:
@@ -57,6 +58,11 @@ func _physics_process(delta):
 	extinguisher_collision.rotation = extinguisher_pivot.rotation
 	extinguisher_collision.position = Vector2(35, 0).rotated(extinguisher_pivot.rotation)
 	spray.emitting = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and fuel > 0
+	if spray.emitting:
+		if not spray_sound.playing:
+			spray_sound.play()
+	else:
+		spray_sound.stop()
 	health_bar.value = health
 	if collision_cooldown > 0:
 		collision_cooldown -= delta
@@ -70,6 +76,7 @@ func _ready():
 func die():
 	if is_dead:
 		return
+	spray_sound.stop()
 
 	is_dead = true
 	health = 0.0
@@ -135,7 +142,7 @@ func _input(event):
 func win():
 	if has_won or is_dead:
 		return
-
+	spray_sound.stop()
 	has_won = true
 	win_screen.visible = true
 	spray.emitting = false
